@@ -345,4 +345,47 @@ struct QuadCastLightApp: App {
     }
 }
 
+// MARK: - Снимок окна для документации: QuadCastLight --snapshot out.png [--light]
+
+@MainActor
+func runSnapshot(path: String, dark: Bool) -> Never {
+    let app = NSApplication.shared
+    app.setActivationPolicy(.accessory)
+    let model = AppModel()
+    let root = ContentView()
+        .environmentObject(model)
+        .background(Color(nsColor: .windowBackgroundColor))
+    let host = NSHostingView(rootView: root)
+    let win = NSWindow(contentRect: .zero, styleMask: [.borderless], backing: .buffered, defer: false)
+    win.appearance = NSAppearance(named: dark ? .darkAqua : .aqua)
+    win.contentView = host
+    win.setContentSize(host.fittingSize)
+    win.setFrameOrigin(NSPoint(x: 40, y: 80))
+    win.orderFrontRegardless()
+    // ждём подключения к микрофону, чтобы статус был настоящим
+    DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+        win.setContentSize(host.fittingSize)
+        host.layoutSubtreeIfNeeded()
+        // всегда 2x, независимо от экрана
+        let size = host.bounds.size
+        guard let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(size.width * 2), pixelsHigh: Int(size.height * 2),
+                                         bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+                                         colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { exit(1) }
+        rep.size = size
+        host.cacheDisplay(in: host.bounds, to: rep)
+        let ok = (try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))) != nil
+        model.shutdown()
+        Thread.sleep(forTimeInterval: 0.3)
+        exit(ok ? 0 : 1)
+    }
+    app.run()
+    exit(0)
+}
+
+if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count {
+    MainActor.assumeIsolated {
+        runSnapshot(path: CommandLine.arguments[i + 1], dark: !CommandLine.arguments.contains("--light"))
+    }
+}
+
 QuadCastLightApp.main()

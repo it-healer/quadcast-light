@@ -93,12 +93,15 @@ if command == "sniff" {
     sniff()
 }
 
-let defaults = UserDefaults(suiteName: appBundleID)
 func appRunning() -> Bool {
     !NSRunningApplication.runningApplications(withBundleIdentifier: appBundleID).isEmpty
 }
 func savedSettings() -> LightSettings {
-    defaults?.string(forKey: "settings").flatMap(LightSettings.decode) ?? LightSettings()
+    // CFPreferences с явным id: UserDefaults(suiteName:) молча не работает,
+    // когда qcrgb запущен изнутри бандла приложения (тот же bundle id).
+    CFPreferencesAppSynchronize(appBundleID as CFString)
+    let raw = CFPreferencesCopyAppValue("settings" as CFString, appBundleID as CFString) as? String
+    return raw.flatMap(LightSettings.decode) ?? LightSettings()
 }
 
 if command == "status" {

@@ -6,6 +6,8 @@ A tiny menu bar app plus a command-line tool (`qcrgb`). Native Swift + IOKit HID
 
 [Русская версия ниже ↓](#русский)
 
+<p align="center"><img src="docs/screenshot.png" width="340" alt="QuadCast Light menu bar window"></p>
+
 > Unofficial project. Not affiliated with, endorsed by, or supported by HP Inc. or HyperX.
 > HyperX and QuadCast are trademarks of HP Inc.
 
@@ -28,6 +30,18 @@ Other QuadCast models use different protocols and are not supported by this app 
 
 ## Install
 
+### Homebrew (recommended)
+
+```sh
+brew install --cask it-healer/tap/quadcast-light
+```
+
+This installs the app to `/Applications` and puts `qcrgb` on your `PATH`.
+Then launch **QuadCast Light**, allow **Input Monitoring** (step 5 below) and reopen the app.
+Update with `brew upgrade --cask quadcast-light`.
+
+### Manual
+
 1. Download `QuadCastLight-…-macos-universal.zip` from [Releases](../../releases) and unzip it.
 2. Move **QuadCast Light.app** to `/Applications`.
 3. The app is not notarized by Apple, so remove the download quarantine once:
@@ -39,7 +53,7 @@ Other QuadCast models use different protocols and are not supported by this app 
 5. Allow **Input Monitoring**: *System Settings → Privacy & Security → Input Monitoring → QuadCast Light*, then quit the app (the **Quit** button) and open it again.
    macOS requires this because the mic's lighting controller presents itself as a HID “mouse” device.
 
-Optional — put the CLI on your `PATH`:
+Optional (manual install only) — put the CLI on your `PATH`:
 
 ```sh
 sudo ln -sf "/Applications/QuadCast Light.app/Contents/MacOS/qcrgb" /usr/local/bin/qcrgb
@@ -127,6 +141,8 @@ Protocol research builds on [mscno/QuadcastRGB2S](https://github.com/mscno/Quadc
 
 Приложение в строке меню и утилита командной строки `qcrgb`. Swift + IOKit HID, без зависимостей, универсальная сборка (Apple Silicon и Intel), macOS 13+.
 
+<p align="center"><img src="docs/screenshot.png" width="340" alt="Окно QuadCast Light"></p>
+
 > Неофициальный проект, не связан с HP Inc. и HyperX. HyperX и QuadCast — торговые марки HP Inc.
 
 ## Возможности
@@ -140,6 +156,16 @@ Protocol research builds on [mscno/QuadcastRGB2S](https://github.com/mscno/Quadc
 
 ## Установка
 
+### Homebrew (рекомендуется)
+
+```sh
+brew install --cask it-healer/tap/quadcast-light
+```
+
+Приложение встанет в «Программы», а `qcrgb` — в `PATH`. Затем запустите **QuadCast Light**, разрешите **Мониторинг ввода** (шаг 5 ниже) и перезапустите приложение. Обновление: `brew upgrade --cask quadcast-light`.
+
+### Вручную
+
 1. Скачайте `QuadCastLight-…-macos-universal.zip` из [Releases](../../releases) и распакуйте.
 2. Перенесите **QuadCast Light.app** в «Программы».
 3. Приложение не нотаризовано Apple, поэтому один раз снимите карантин:
@@ -150,7 +176,7 @@ Protocol research builds on [mscno/QuadcastRGB2S](https://github.com/mscno/Quadc
 4. Запустите — в строке меню появится иконка микрофона.
 5. Разрешите **Мониторинг ввода**: *Системные настройки → Конфиденциальность и безопасность → Мониторинг ввода → QuadCast Light*, затем выйдите из приложения кнопкой **Выйти** и откройте снова.
 
-CLI в `PATH` (по желанию):
+CLI в `PATH` (только для ручной установки):
 
 ```sh
 sudo ln -sf "/Applications/QuadCast Light.app/Contents/MacOS/qcrgb" /usr/local/bin/qcrgb
