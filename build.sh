@@ -15,6 +15,16 @@ X86=.build/x86_64-apple-macosx/release
 
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+
+# App icon: render 1024px PNG, downscale into an iconset, pack as .icns
+ICONSET=.build/AppIcon.iconset
+rm -rf "$ICONSET" && mkdir -p "$ICONSET"
+swift scripts/make-icon.swift .build/icon_1024.png >/dev/null
+for s in 16 32 128 256 512; do
+  sips -z $s $s .build/icon_1024.png --out "$ICONSET/icon_${s}x${s}.png" >/dev/null
+  sips -z $((s*2)) $((s*2)) .build/icon_1024.png --out "$ICONSET/icon_${s}x${s}@2x.png" >/dev/null
+done
+iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns"
 lipo -create "$ARM/QuadCastLight" "$X86/QuadCastLight" -output "$APP/Contents/MacOS/QuadCastLight"
 lipo -create "$ARM/qcrgb" "$X86/qcrgb" -output "$APP/Contents/MacOS/qcrgb"
 cp "$APP/Contents/MacOS/qcrgb" dist/qcrgb
@@ -28,6 +38,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
   <key>CFBundleName</key><string>QuadCast Light</string>
   <key>CFBundleDisplayName</key><string>QuadCast Light</string>
   <key>CFBundleExecutable</key><string>QuadCastLight</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
   <key>CFBundlePackageType</key><string>APPL</string>
   <key>CFBundleShortVersionString</key><string>$VERSION</string>
   <key>CFBundleVersion</key><string>$VERSION</string>

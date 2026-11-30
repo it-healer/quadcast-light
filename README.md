@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/icon.png" width="128" alt="QuadCast Light icon"></p>
+
 # QuadCast Light
 
 **Control the RGB lighting of the HyperX QuadCast 2 S microphone on macOS — no NGENUITY required.**
